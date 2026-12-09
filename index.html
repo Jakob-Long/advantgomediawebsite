@@ -25,191 +25,26 @@
 <meta name="twitter:image" content="https://advantgomedia.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
-/* Layout: bright, light-only agency pages. Big headline, funnel graphic in the hero, icon cards, colored result numbers, FAQ accordion, blue close band. */
-:root {
-  --bg: #ffffff; --ink: #2d323b; --muted: #525a68; --line: #e3e6ea; --tint: #edf9f3;
-  --accent: #17835a; --accent-dark: #0f6a47; --brand: #36c28c; --brand-hover: #2eae7d; --green: #17835a; --green-bg: #dcf5ea;
-  --red: #b91c1c; --red-bg: #fee2e2;
-  --sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color-scheme: light;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.55; }
-h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.wrap { max-width: 1180px; margin-left: auto; margin-right: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 700px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
-.section { padding-block: clamp(56px, 8vw, 96px); }
-.h2 { font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 2.75rem); line-height: 1.12; letter-spacing: -0.01em; }
-.kicker { margin-top: 12px; color: var(--muted); font-size: 1.1rem; }
-.head-center { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-.eyebrow { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-.btn { display: inline-block; background: var(--brand); color: #14181f; font: 700 1rem/1 var(--sans); text-decoration: none;
-  padding: 18px 28px; border: 0; border-radius: 8px; cursor: pointer; transition: background-color 0.15s ease; }
-.btn:hover { background: var(--brand-hover); }
-.btn-sm { padding: 13px 20px; font-size: 0.92rem; white-space: nowrap; }
-.icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.more { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--accent); text-decoration: none; }
-.more:hover { text-decoration: underline; }
-
-.site-header { border-bottom: 1px solid var(--line); }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
-.wordmark { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: #2d323b; }
-.wordmark img { height: 28px; width: auto; display: block; }
-.btn .short { display: none; }
-.nav-links { display: flex; gap: 28px; font-weight: 600; font-size: 0.95rem; }
-.nav-links a { color: var(--ink); text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
-.nav-links a:hover, .nav-links a.active { border-bottom-color: var(--accent); }
-
-.hero { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 72px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
-.hero h1 { font-weight: 800; font-size: clamp(2.3rem, 4.8vw, 3.7rem); line-height: 1.08; letter-spacing: -0.02em; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero .sub { margin-top: 22px; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: var(--muted); max-width: 30em; }
-.hero .cta-row { margin-top: 32px; }
-.checks { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.95rem; font-weight: 600; }
-.checks li { display: flex; align-items: center; gap: 8px; }
-.checks .icon { width: 18px; height: 18px; color: var(--green); stroke-width: 3; }
-
-.funnel-panel { background: var(--tint); border: 1px solid #cdeede; border-radius: 16px; padding: 24px; }
-.funnel-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-.funnel { display: grid; gap: 4px; }
-.stage { height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; line-height: 1.2; }
-.stage b { font-size: 0.95rem; font-weight: 700; }
-.stage span { font-size: 0.78rem; font-weight: 500; opacity: 0.92; }
-.s1 { background: #2d323b; clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%); }
-.s2 { background: #2f4a4c; clip-path: polygon(7% 0, 93% 0, 86% 100%, 14% 100%); }
-.s3 { background: #1f8a62; clip-path: polygon(14% 0, 86% 0, 79% 100%, 21% 100%); }
-.s4 { background: var(--brand); color: #14181f; clip-path: polygon(21% 0, 79% 0, 72% 100%, 28% 100%); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { background: #fff; border: 1px solid #cfe9dc; border-radius: 8px; padding: 9px 15px; font-weight: 600; font-size: 0.97rem; }
-.band .chip, .funnel-panel .chip { background: #fff; }
-.center-chips { justify-content: center; max-width: 880px; margin: 0 auto; }
-
-.compare { max-width: 980px; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
-.c-head, .c-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); }
-.c-head > div { padding: 16px 22px; font-weight: 800; font-size: 1rem; }
-.c-head .h-bad { background: #f0f2f4; color: var(--muted); }
-.c-head .h-good { background: var(--accent); color: #fff; }
-.c-row { border-top: 1px solid var(--line); }
-.c-label { padding: 22px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; }
-.c-bad, .c-good { padding: 20px 22px; display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
-.c-bad { background: #f7f8f9; color: var(--muted); }
-.c-good { background: var(--tint); }
-.mark { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-.c-bad .mark { background: var(--red-bg); color: var(--red); }
-.c-good .mark { background: var(--green-bg); color: var(--green); }
-.mark .icon { width: 16px; height: 16px; stroke-width: 3; }
-.who { display: none; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.75; margin-bottom: 2px; }
-.c-text { min-width: 0; }
-
-.band { background: #f7f8f9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
-.card .ico { width: 52px; height: 52px; border-radius: 12px; background: var(--tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 20px; }
-.card .ico .icon { width: 26px; height: 26px; }
-.card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 14px; }
-.card li { display: flex; gap: 10px; align-items: flex-start; padding-block: 6px; color: var(--muted); font-weight: 500; font-size: 1rem; }
-.card li .icon { width: 18px; height: 18px; color: var(--green); stroke-width: 3; margin-top: 3px; }
-.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; }
-
-.cards.cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.cards-4 .card { padding: 24px; }
-.cards-4 .card h3 { font-size: 1.15rem; }
-@media (max-width: 1000px) { .cards.cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .cards.cards-4 { grid-template-columns: minmax(0, 1fr); } }
-.results { background: var(--tint); }
-.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.metric { background: #fff; border-radius: 12px; padding: 32px 28px; border: 1px solid #cdeede; }
-.metric .num { font-weight: 800; font-size: clamp(2.5rem, 4.6vw, 3.6rem); line-height: 1; color: var(--green); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.metric .label { margin-top: 12px; font-weight: 700; font-size: 1.1rem; }
-.metric .ctx { margin-top: 8px; color: var(--muted); font-size: 1rem; }
-
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
-.steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 28px; height: 3px; background: var(--line); }
-.step { position: relative; text-align: center; }
-.step .n { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.3rem; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 0 6px #fff; position: relative; }
-.step h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
-.step p { color: var(--muted); font-size: 1rem; }
-
-.about-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
-.about-list { display: grid; gap: 16px; }
-.about-item { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; font-weight: 600; }
-.about-item .ico { width: 48px; height: 48px; border-radius: 12px; background: var(--tint); color: var(--accent); display: grid; place-items: center; flex: none; }
-
-.faq { max-width: 820px; margin: 0 auto; border-bottom: 1px solid var(--line); }
-.faq details { border-top: 1px solid var(--line); padding: 20px 4px; }
-.faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 1.6rem; line-height: 1; color: var(--accent); flex: none; }
-.faq details[open] summary::after { content: "\2212"; }
-.faq details p { margin-top: 12px; color: var(--muted); max-width: 46em; }
-
-.rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
-.rel { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; text-decoration: none; color: var(--ink); }
-.rel:hover { border-color: var(--accent); }
-.rel b { display: block; font-size: 1.1rem; font-weight: 800; }
-.rel span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.97rem; }
-
-.close { background: #2d323b; color: #fff; }
-.close-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
-.close .h2 { color: #fff; }
-.close .lead { margin-top: 16px; font-size: 1.1rem; opacity: 0.92; max-width: 30em; }
-.contact { margin-top: 28px; display: grid; gap: 8px; font-weight: 600; }
-.contact a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.audit-form { background: #fff; color: var(--ink); border-radius: 16px; padding: 28px; display: grid; gap: 16px; }
-.field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
-.field input { width: 100%; background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px; font: 500 1rem var(--sans); }
-.field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.audit-form .btn { width: 100%; text-align: center; }
-.form-note { min-height: 1.3em; font-size: 0.88rem; color: var(--muted); }
-.book-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 32px; display: grid; gap: 14px; justify-items: start; }
-.book-card .ico { width: 52px; height: 52px; border-radius: 12px; background: var(--tint); color: var(--accent); display: grid; place-items: center; }
-.book-card .ico .icon { width: 26px; height: 26px; }
-.book-card h3 { font-size: 1.5rem; font-weight: 800; }
-.book-card p { color: var(--muted); }
-.book-card .btn { width: 100%; text-align: center; }
-.book-card .alt a { color: var(--accent); font-weight: 700; }
-
-.site-footer { border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-block: 40px; }
-.site-footer .fb { color: var(--ink); font-weight: 800; font-size: 1.1rem; }
-.site-footer p { margin-top: 8px; }
-.site-footer .ft { color: var(--ink); font-weight: 700; margin-top: 0; margin-bottom: 8px; }
-.flinks li { padding-block: 3px; }
-.flinks a { color: inherit; text-decoration: none; }
-.flinks a:hover { text-decoration: underline; }
-
-@media (max-width: 1000px) { .nav-links { display: none; } }
-@media (max-width: 900px) {
-  .hero-grid, .about-grid, .close-grid { grid-template-columns: minmax(0, 1fr); }
-  .cards, .cards-2, .metrics, .rel-grid { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-  .steps::before { display: none; }
-  .c-head { display: none; }
-  .c-row { grid-template-columns: minmax(0, 1fr); }
-  .c-label { padding: 16px 20px 4px; background: #fff; }
-  .who { display: block; }
-  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-}
-@media (max-width: 520px) {
-  body { font-size: 17px; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .funnel-panel { padding: 18px; }
-  .stage { height: 70px; }
-  .audit-form { padding: 22px; }
-  .book-card { padding: 24px; }
-  .wordmark { font-size: 0.85rem; letter-spacing: 0.02em; gap: 8px; }
-  .wordmark img { height: 22px; }
-  .btn .full { display: none; }
-  .btn .short { display: inline; }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#F5F2EB}
+a{color:inherit;text-decoration:none}
+.btn:hover{opacity:.88}
+.lnk:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #1B7A52;outline-offset:3px}
+summary::-webkit-details-marker{display:none}
+summary{list-style:none}
+img{max-width:100%}
+@media (max-width:700px){
+.c{padding-left:20px!important;padding-right:20px!important}
+section{padding-top:56px!important;padding-bottom:56px!important}
+.hero{padding-top:36px!important}
+.shot{max-width:calc(100vw - 40px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot img{min-width:900px;max-width:none}
+.shot::after{content:"Swipe to see the full table";display:block;position:sticky;left:0;font-size:12px;color:#5B605F;padding-top:8px}
 }
 </style>
 <script type="application/ld+json">
@@ -359,96 +194,8 @@ h1, h2, h3 { text-wrap: balance; }
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMSGNHV25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HZMSGNHV25');</script></head>
 <body>
-<header class="site-header" id="top">
-  <div class="wrap nav">
-    <a class="wordmark" href="index.html"><img src="logo-mark.png" alt="" width="50" height="28">Advantgo Media</a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="facebook-ads-for-local-service-businesses.html">Service Businesses</a>
-      <a href="facebook-ads-for-stores.html">Stores</a>
-      <a href="meta-ads-agency-portland-maine.html">Portland, ME</a>
-    </nav>
-    <a class="btn btn-sm" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener"><span class="full">Book a Growth Audit</span><span class="short">Book a Call</span></a>
-  </div>
-</header>
-<main>
-<section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Meta ads agency in South Portland, Maine</p>
-        <h1>Facebook and Instagram ads that bring in <em>real customers and revenue.</em></h1>
-        <p class="sub">We run your Facebook and Instagram (Meta) ads, build the website or landing page behind them, and set up the system that books appointments and sales. For stores and local service businesses of every kind.</p>
-        <div class="cta-row"><a class="btn" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener">Schedule Your Discovery Call</a></div>
-        <ul class="checks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Judged on cost per customer and revenue</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Ads, website and booking handled together</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>No long-term contracts</li></ul>
-      </div>
-      <div class="funnel-panel" role="img" aria-label="How ad spend becomes tracked revenue"><p class="funnel-title">How ad spend becomes revenue</p><div class="funnel"><div class="stage s1"><b>Your ad</b><span>Facebook and Instagram</span></div><div class="stage s2"><b>Website or landing page</b><span>Built to convert clicks</span></div><div class="stage s3"><b>Sale or booked call</b><span>Easy to complete</span></div><div class="stage s4"><b>Tracked revenue</b><span>Cost per customer</span></div></div></div>
-    </div>
-  </section>
-<section class="section" style="border-top:1px solid var(--line)"><div class="wrap"><div class="head-center"><h2 class="h2">Built for businesses that need more customers</h2></div><div class="cards cards-2"><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg></div><h3>Stores, online and local</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Ads that bring in shoppers and orders</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Product and offer pages that convert</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Revenue tracked back to each ad</li></ul><a class="more" href="facebook-ads-for-stores.html">Facebook ads for stores &rarr;</a></article><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></div><h3>Local service businesses</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Ads that book appointments and quotes</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>A full system that fills your calendar</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Every lead tracked to the ad that sent it</li></ul><a class="more" href="facebook-ads-for-local-service-businesses.html">Facebook ads for local service businesses &rarr;</a></article></div></div></section>
-<section class="section band"><div class="wrap"><div class="head-center"><h2 class="h2">Why most businesses burn cash on ads</h2></div><div class="compare"><div class="c-head"><div></div><div class="h-bad">Typical agency</div><div class="h-good">Advantgo Media</div></div><div class="c-row"><div class="c-label">Reports on</div><div class="c-bad"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="c-text"><span class="who">Typical agency</span>Clicks, reach and impressions</div></div><div class="c-good"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><div class="c-text"><span class="who">Advantgo Media</span>Cost per customer and actual revenue</div></div></div><div class="c-row"><div class="c-label">After the click</div><div class="c-bad"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="c-text"><span class="who">Typical agency</span>Expensive clicks sent to weak pages</div></div><div class="c-good"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><div class="c-text"><span class="who">Advantgo Media</span>Everything after the click, optimized</div></div></div><div class="c-row"><div class="c-label">Who does it</div><div class="c-bad"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div class="c-text"><span class="who">Typical agency</span>Three freelancers for ads, copy and tracking</div></div><div class="c-good"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><div class="c-text"><span class="who">Advantgo Media</span>One company, start to finish</div></div></div></div></div></section>
-<section class="section" id="services"><div class="wrap"><div class="head-center"><h2 class="h2">One system: ads, website, and booking</h2></div><div class="cards cards-4"><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><h3>Facebook &amp; Instagram Ads</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Campaigns built to bring in customers</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Constant testing of new ads and messages</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Budget moved to what works</li></ul></article><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div><h3>Website &amp; Landing Pages</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Built by us, mobile-first</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Page message matches the ad</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Easy checkout or quote request form</li></ul></article><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Booking System</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Appointments and quotes land on your calendar</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Leads routed to you automatically</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Nothing left waiting in an inbox</li></ul></article><article class="card"><div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg></div><h3>Tracking &amp; Reporting</h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Know which ads bring in customers</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Clear reports in plain numbers</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Updates every two weeks</li></ul></article></div></div></section>
-<section class="section results" id="results"><div class="wrap"><div class="head-center"><h2 class="h2">Results from live campaigns</h2><p class="kicker">Return on ad spend is the revenue brought in for every $1 spent on ads.</p></div><div class="metrics"><div class="metric"><div class="num">3.8x</div><p class="label">Return on ad spend in week 1</p><p class="ctx">$3.80 back for every $1 spent, after restructuring an existing account.</p></div><div class="metric"><div class="num">$0 &rarr; $2,000+</div><p class="label">In the first 30 days</p><p class="ctx">A brand new launch, built from scratch.</p></div><div class="metric"><div class="num">0.9x &rarr; 2.0x+</div><p class="label">Return on ad spend after fixes</p><p class="ctx">Up from $0.90 per $1 spent, after fixing targeting issues.</p></div></div></div></section>
-<section class="section"><div class="wrap"><div class="head-center"><h2 class="h2">How we work together</h2></div><div class="steps"><div class="step"><div class="n">1</div><h3>Deep-dive audit</h3><p>We review your ads, tracking and website.</p></div><div class="step"><div class="n">2</div><h3>Growth architecture</h3><p>New ad ideas, creative and page plans.</p></div><div class="step"><div class="n">3</div><h3>Launch and test</h3><p>Small budgets to find what wins.</p></div><div class="step"><div class="n">4</div><h3>Scale daily</h3><p>Double down on winners. Updates every two weeks.</p></div></div></div></section>
-<section class="section band"><div class="wrap about-grid">
-      <h2 class="h2">Hands-on management, start to finish</h2>
-      <div class="about-list">
-        <div class="about-item"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>You work directly with the operator. No hand-offs to junior staff.</div>
-        <div class="about-item"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>Ads, website, booking and tracking handled in one place.</div>
-      </div></div></section>
-<section class="section" id="areas" style="border-top:1px solid var(--line)"><div class="wrap about-grid">
-      <div>
-        <h2 class="h2">Based in South Portland. Serving Southern Maine.</h2>
-        <p class="kicker">We work with local businesses across Greater Portland, and with online businesses anywhere.</p>
-        <a class="more" href="meta-ads-agency-portland-maine.html">Meta ads agency in Portland, Maine &rarr;</a>
-      </div>
-      <ul class="chips"><li class="chip">Portland</li><li class="chip">South Portland</li><li class="chip">Westbrook</li><li class="chip">Scarborough</li><li class="chip">Cape Elizabeth</li><li class="chip">Falmouth</li><li class="chip">Yarmouth</li><li class="chip">Freeport</li><li class="chip">Brunswick</li><li class="chip">Gorham</li><li class="chip">Saco</li><li class="chip">Biddeford</li></ul>
-    </div></section>
-<section class="section band" id="faq"><div class="wrap"><div class="head-center"><h2 class="h2">Common questions</h2></div><div class="faq"><details><summary>What does a Facebook and Instagram ads agency do?</summary><p>We create and run your ads on Facebook and Instagram, build the website or landing pages those ads send people to, and set up tracking so you can see which ads bring in customers. For service businesses, we also build the system that puts appointments and quotes on your calendar.</p></details><details><summary>What kinds of businesses do you work with?</summary><p>Local service businesses of every kind, like roofing, restoration, auto repair, HVAC, and other trades, and stores of every kind: online stores, clothing stores, and local shops. Whatever you sell, the goal is the same: more customers at a cost that makes sense.</p></details><details><summary>What is the booking system?</summary><p>It is the system behind your ads. We build the website or landing page, then a booking flow that puts appointments or quotes straight onto your calendar. Leads are routed to you automatically, so you are not chasing them.</p></details><details><summary>Do you work with businesses outside Portland, Maine?</summary><p>Yes. We are based in South Portland and work with local businesses across Southern Maine. Online businesses can work with us from anywhere, since the work is done online.</p></details><details><summary>How much does it cost?</summary><p>Your ad budget goes to Meta and is separate from our fee. We go over pricing on your growth audit call, and there are no long-term contracts.</p></details><details><summary>How soon will I see results?</summary><p>It depends on your offer, your budget, and your tracking. We start with an audit, launch with controlled budgets, and test quickly so you can see what is working early. We do not promise a specific number before we have looked at your account.</p></details><details><summary>What happens on the growth audit call?</summary><p>In 20 minutes we look at your current ads, tracking, and website, point out where money is leaking, and map out next steps. If you are not running ads yet, we talk through what a first campaign would look like.</p></details></div></div></section>
-<section class="section close" id="book">
-    <div class="wrap close-grid">
-      <div>
-        <h2 class="h2">Ready to build a predictable acquisition engine?</h2>
-        <p class="lead">Book a 20-minute call. We will look at your current ads, show you where money is leaking, and map out next steps.</p>
-        <ul class="contact">
-          <li>Call <a href="tel:+12079991254">207-999-1254</a></li>
-          <li>Email <a href="mailto:advantgomedia@gmail.com">advantgomedia@gmail.com</a></li>
-          <li>South Portland, Maine</li>
-        </ul>
-      </div>
-      <div class="book-card">
-        <div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3>Book your growth audit</h3>
-        <p>Pick a time that works for you. It takes 20 minutes.</p>
-        <a class="btn" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener">Pick a Time</a>
-        <p class="alt">Prefer to talk first? Call <a href="tel:+12079991254">207-999-1254</a>.</p>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="fb">Advantgo Media</p>
-      <p>Facebook and Instagram ads, websites and booking systems for stores and local service businesses. Based in South Portland, Maine.</p>
-      <p>&copy; 2026 Advantgo Media</p>
-    </div>
-    <div>
-      <p class="ft">Pages</p>
-      <ul class="flinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="facebook-ads-for-local-service-businesses.html">Facebook ads for local service businesses</a></li>
-        <li><a href="facebook-ads-for-stores.html">Facebook ads for online and local stores</a></li>
-        <li><a href="meta-ads-agency-portland-maine.html">Meta ads agency in Portland, Maine</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="ft">Contact</p>
-      <ul class="flinks">
-        <li><a href="tel:+12079991254">207-999-1254</a></li>
-        <li><a href="mailto:advantgomedia@gmail.com">advantgomedia@gmail.com</a></li>
-        <li>South Portland, Maine</li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<div id="top" style="background:#F5F2EB;color:#16191C;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.55">
+<header style="border-bottom:1px solid #D8D3C7"><div class="c" style="max-width:1120px;margin:0 auto;padding:20px 40px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between"><a href="/" style="display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;font-size:15px"><svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="#1B7A52" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 L11 4 L17 14 L21 8 L28 20"/></svg>ADVANTGO MEDIA</a><nav style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:15px;font-weight:500"><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-local-service-businesses.html">Service businesses</a><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-stores.html">Stores</a><a class="lnk" href="https://advantgomedia.com/meta-ads-agency-portland-maine.html">Portland, ME</a><a class="btn" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener" style="display:inline-block;background:#16191C;color:#F5F2EB;padding:11px 18px;border-radius:4px;font-weight:600;font-size:15px">Book a Growth Audit</a></nav></div></div></header><section class="hero" style="padding:72px 0 96px"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center"><div style="flex:1 1 520px"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Meta ads agency · South Portland, Maine</p><h1 style="margin:0 0 28px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.02em">Facebook and Instagram ads that bring in <em style="color:#1B7A52">customers,</em> not just clicks.</h1><p style="margin:0 0 36px;max-width:540px;font-size:19px;color:#5B605F">I'm Jake. I run every account myself, build the pages the ads send people to, and set up booking so leads land straight on your calendar. For stores and local service businesses.</p><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center"><a class="btn" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener" style="display:inline-block;background:#16191C;color:#F5F2EB;padding:15px 26px;border-radius:4px;font-weight:600;font-size:16px">Book a Growth Audit</a><a class="lnk" href="#results" style="font-weight:600">See the results ↓</a></div><p style="margin:24px 0 0;font-size:15px;color:#5B605F">No long-term contracts. Judged on cost per customer and revenue.</p></div><div style="flex:0 1 380px;min-width:260px"><img src="/logo-transparent.png" alt="AdVantGo Media logo" style="width:100%;display:block"></div></div></div></section><section style="border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Who it's for</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">Built for businesses that need more customers</h2><div style="height:40px"></div><div style="display:flex;flex-wrap:wrap;gap:16px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><h3 style="margin:0;flex:0 0 300px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Stores, online and local</h3><p style="margin:0;flex:1 1 360px;color:#5B605F">Ads that bring in shoppers and orders, product and offer pages that convert, and revenue tracked back to each ad.</p><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-stores.html" style="flex:0 0 auto;font-weight:600;color:#1B7A52">Facebook ads for stores →</a></div><div style="display:flex;flex-wrap:wrap;gap:16px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><h3 style="margin:0;flex:0 0 300px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Local service businesses</h3><p style="margin:0;flex:1 1 360px;color:#5B605F">Ads that book appointments and quotes, a booking system that fills your calendar, and every lead tracked to the ad that sent it.</p><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-local-service-businesses.html" style="flex:0 0 auto;font-weight:600;color:#1B7A52">Facebook ads for local service businesses →</a></div><div style="border-top:1px solid #D8D3C7"></div></div></section><section style="border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">The difference</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">Why most businesses burn cash on ads</h2><div style="height:40px"></div><div style="display:flex;flex-wrap:wrap;gap:8px 48px;padding-bottom:16px"><p style="margin:0;flex:0 0 180px"></p><p style="margin:0;flex:1 1 240px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Typical agency</p><p style="margin:0;flex:1 1 240px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1B7A52">Advantgo Media</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-top:1px solid #D8D3C7"><p style="margin:0;flex:0 0 180px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Reports on</p><p style="margin:0;flex:1 1 240px;color:#5B605F">Clicks, reach and impressions</p><p style="margin:0;flex:1 1 240px;font-weight:600">Cost per customer and actual revenue</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-top:1px solid #D8D3C7"><p style="margin:0;flex:0 0 180px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">After the click</p><p style="margin:0;flex:1 1 240px;color:#5B605F">Expensive clicks sent to weak pages</p><p style="margin:0;flex:1 1 240px;font-weight:600">Everything after the click, optimized</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-top:1px solid #D8D3C7"><p style="margin:0;flex:0 0 180px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Who does it</p><p style="margin:0;flex:1 1 240px;color:#5B605F">Three freelancers for ads, copy and tracking</p><p style="margin:0;flex:1 1 240px;font-weight:600">One person, start to finish</p></div><div style="border-top:1px solid #D8D3C7"></div></div></section><section style="border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">What you get</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">One system: ads, website, and booking</h2><div style="height:40px"></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><p style="margin:0;flex:0 0 100px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1;color:#1B7A52">01</p><h3 style="margin:0;flex:0 0 260px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Facebook and Instagram ads</h3><p style="margin:0;flex:1 1 340px;color:#5B605F">Campaigns built to bring in customers, constant testing of new ads and messages, and budget moved to what works.</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><p style="margin:0;flex:0 0 100px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1;color:#1B7A52">02</p><h3 style="margin:0;flex:0 0 260px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Landing pages</h3><p style="margin:0;flex:1 1 340px;color:#5B605F">Built by me and mobile-first. The page message matches the ad, with an easy checkout or quote request form.</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><p style="margin:0;flex:0 0 100px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1;color:#1B7A52">03</p><h3 style="margin:0;flex:0 0 260px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Booking system</h3><p style="margin:0;flex:1 1 340px;color:#5B605F">Appointments and quotes land on your calendar, leads route to you automatically, and nothing sits waiting in an inbox.</p></div><div style="display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid #D8D3C7;align-items:baseline"><p style="margin:0;flex:0 0 100px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1;color:#1B7A52">04</p><h3 style="margin:0;flex:0 0 260px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:28px;line-height:1.2">Tracking and reporting</h3><p style="margin:0;flex:1 1 340px;color:#5B605F">Know which ads bring in customers. Clear reports in plain numbers, with updates every two weeks.</p></div><div style="border-top:1px solid #D8D3C7"></div></div></section><section id="results" style="background:#ECE8DD;border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Results</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">Work from live campaigns</h2><p style="margin:16px 0 0;max-width:560px;color:#5B605F">Return on ad spend is the revenue brought in for every $1 spent on ads. Client names shown with permission. No client ad creative is shown.</p><div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;padding-top:56px"><div style="flex:1 1 460px"><p style="margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1B7A52">Wunder Garden Studio · footwear</p><h3 style="margin:0 0 24px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:36px;line-height:1.15">From no campaigns to daily orders in two weeks</h3><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Before</p><p style="margin:0">A live store with no campaigns, no pixel data, no sales baseline, and a plain site with only a product and price.</p></div><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">What I did</p><p style="margin:0">Built the ad account from scratch, and rebuilt the offer and product page.</p></div><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Result</p><p style="margin:0">First sale within the first week of testing, then consistent daily orders by about week two.</p></div><div style="display:flex;flex-wrap:wrap;gap:20px 24px;padding-top:24px;border-top:1px solid #D8D3C7"><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$822</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">24</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">purchases</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">3.55x</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">return on ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$34</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">cost per purchase</p></div></div><p style="margin:16px 0 0;font-size:14px;color:#5B605F">July 27 to August 9, 2026, from Meta Ads Manager.</p></div><div style="flex:1 1 380px"><div class="shot" style="background:#fff;border:1px solid #D8D3C7;padding:8px"><img src="/results-wunder-garden.png" alt="Ads Manager results, Wunder Garden, Jul 27 to Aug 9 2026" style="width:100%;display:block"></div><p style="margin:10px 0 0;font-size:13px;color:#5B605F">Screenshot from Meta Ads Manager.</p></div></div><div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;padding-top:80px"><div style="flex:1 1 460px"><p style="margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1B7A52">Bemo's Clothing · vintage apparel</p><h3 style="margin:0 0 24px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:36px;line-height:1.15">2.23x return on ad spend from a creative testing campaign</h3><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">What I did</p><p style="margin:0">Set up a creative sandbox campaign to test new ad angles on the Forest Coach Jacket.</p></div><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Result</p><p style="margin:0">12 purchases at $40 each, with $1,077 in sales on $483 in ad spend, and the campaign is still running.</p></div><div style="display:flex;flex-wrap:wrap;gap:20px 24px;padding-top:24px;border-top:1px solid #D8D3C7"><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$483</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">12</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">purchases</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">2.23x</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">return on ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$40</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">cost per purchase</p></div></div><p style="margin:16px 0 0;font-size:14px;color:#5B605F">Creative testing campaign, to date as of December 9, 2026.</p></div><div style="flex:1 1 380px"><div class="shot" style="background:#fff;border:1px solid #D8D3C7;padding:8px"><img src="/results-bemos.png" alt="Ads Manager results, Bemo's creative sandbox campaign" style="width:100%;display:block"></div><p style="margin:10px 0 0;font-size:13px;color:#5B605F">Screenshot from Meta Ads Manager.</p></div></div><div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;padding-top:80px"><div style="flex:1 1 460px"><p style="margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1B7A52">Ever Rhode · Maine apparel</p><h3 style="margin:0 0 24px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:36px;line-height:1.15">A 10.59x return on ad spend from a low budget test</h3><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Before</p><p style="margin:0">Strong in-person sales and almost no online sales.</p></div><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">What I did</p><p style="margin:0">Ran a small test on one product, the Maine Corded Crew, to find out if people would buy it online.</p></div><div style="padding:14px 0;border-top:1px solid #D8D3C7"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Result</p><p style="margin:0">19 purchases and $1,528 in sales on $144 in ad spend.</p></div><div style="display:flex;flex-wrap:wrap;gap:20px 24px;padding-top:24px;border-top:1px solid #D8D3C7"><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$144</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">19</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">purchases</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">10.59x</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">return on ad spend</p></div><div style="flex:1 1 120px"><p style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:40px;line-height:1.1">$8</p><p style="margin:4px 0 0;font-size:14px;color:#5B605F">cost per purchase</p></div></div><p style="margin:16px 0 0;font-size:14px;color:#5B605F">February 1 to March 31, 2025, from Meta Ads Manager.</p></div><div style="flex:1 1 380px"><div class="shot" style="background:#fff;border:1px solid #D8D3C7;padding:8px"><img src="/results-ever-rhode.png" alt="Ads Manager results, Ever Rhode, Feb to Mar 2025" style="width:100%;display:block"></div><p style="margin:10px 0 0;font-size:13px;color:#5B605F">Screenshot from Meta Ads Manager.</p></div></div></div></section><section style="border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">How we work together</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">Four steps from audit to scale</h2><div style="height:48px"></div><div style="display:flex;flex-wrap:wrap;gap:40px 32px"><div style="flex:1 1 220px;border-top:2px solid #16191C;padding-top:20px"><p style="margin:0 0 12px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:32px;line-height:1;color:#1B7A52">1</p><h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:24px">Deep-dive audit</h3><p style="margin:0;color:#5B605F">I review your ads, tracking and website.</p></div><div style="flex:1 1 220px;border-top:2px solid #16191C;padding-top:20px"><p style="margin:0 0 12px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:32px;line-height:1;color:#1B7A52">2</p><h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:24px">Growth architecture</h3><p style="margin:0;color:#5B605F">New ad ideas, creative and page plans.</p></div><div style="flex:1 1 220px;border-top:2px solid #16191C;padding-top:20px"><p style="margin:0 0 12px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:32px;line-height:1;color:#1B7A52">3</p><h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:24px">Launch and test</h3><p style="margin:0;color:#5B605F">Small budgets to find what wins.</p></div><div style="flex:1 1 220px;border-top:2px solid #16191C;padding-top:20px"><p style="margin:0 0 12px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-size:32px;line-height:1;color:#1B7A52">4</p><h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:24px">Scale daily</h3><p style="margin:0;color:#5B605F">Double down on winners, with updates every two weeks.</p></div></div></div></section><section style="border-top:1px solid #D8D3C7;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;gap:40px 72px;align-items:center"><div style="flex:1 1 440px"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B605F">Who you will work with</p><h2 style="margin:0;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:720px">You work directly with me.</h2><p style="margin:24px 0 0;max-width:560px;font-size:19px;color:#5B605F">I built Advantgo Media from scratch in Maine and run every account myself, so there are no hand-offs to junior staff. Ads, website, booking and tracking live in one place, and you always know who to call.</p><p style="margin:20px 0 0"><a class="lnk" href="tel:+12079991254" style="font-weight:600">207-999-1254</a> · <a class="lnk" href="mailto:advantgomedia@gmail.com" style="font-weight:600">advantgomedia@gmail.com</a></p></div></div></div></section><section style="background:#16191C;color:#F5F2EB;padding:96px 0"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><h2 style="margin:0 0 20px;font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,5vw,56px);line-height:1.08;max-width:720px">Ready to talk?</h2><p style="margin:0 0 36px;max-width:560px;font-size:19px;color:#D8D3C7">Pick a time for a 20-minute growth audit. I will look at your ads, tracking and site and tell you what I would change.</p><a class="btn" href="https://zcal.co/i/mE_zl4GG" target="_blank" rel="noopener" style="display:inline-block;background:#F5F2EB;color:#16191C;padding:15px 26px;border-radius:4px;font-weight:600;font-size:16px">Pick a Time</a><p style="margin:24px 0 0;color:#D8D3C7">Prefer to talk first? Call <a class="lnk" href="tel:+12079991254" style="color:#F5F2EB;font-weight:600">207-999-1254</a>.</p></div></section><footer style="padding:32px 0;font-size:14px;color:#5B605F"><div class="c" style="max-width:1120px;margin:0 auto;padding:0 40px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between"><span>© 2026 AdVantgo Media LLC · South Portland, Maine</span><span style="display:flex;flex-wrap:wrap;gap:8px 24px"><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-stores.html">Stores</a><a class="lnk" href="https://advantgomedia.com/facebook-ads-for-local-service-businesses.html">Service businesses</a><a class="lnk" href="https://advantgomedia.com/meta-ads-agency-portland-maine.html">Portland, ME</a></span></div></div></footer>
+</div>
 </body>
 </html>
